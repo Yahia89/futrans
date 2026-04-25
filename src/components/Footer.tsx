@@ -150,6 +150,14 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      href="/#app"
+                      className="text-[15px] text-[#1a2e1a] hover:text-[#65a30d] transition-colors"
+                    >
+                      Mobile App
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/career"
                       className="text-[15px] text-[#1a2e1a] hover:text-[#65a30d] transition-colors"
                     >
@@ -289,6 +297,24 @@ export default function Footer() {
                       <br />
                       Unit #5, St Paul, MN 55112
                     </span>
+                  </li>
+                  <li className="pt-4 flex flex-col gap-3">
+                    <a
+                      href="https://apps.apple.com/us/app/future-nemt/id6758000400"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="opacity-80 hover:opacity-100 transition-opacity"
+                    >
+                      <Image src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store" width={120} height={40} className="h-10 w-auto" />
+                    </a>
+                    <a
+                      href="https://play.google.com/store/apps/details?id=com.futrans.futurenemt"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="opacity-80 hover:opacity-100 transition-opacity"
+                    >
+                      <Image src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" width={135} height={40} className="h-10 w-auto" />
+                    </a>
                   </li>
                 </ul>
               </div>
