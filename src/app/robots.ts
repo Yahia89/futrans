@@ -1,12 +1,9 @@
-import { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/metadata";
+
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: '/private/',
-    },
-    sitemap: 'https://futrans.us/sitemap.xml',
-  }
+    rules: { userAgent: "*", allow: "/", disallow: "/private/" },
+    sitemap: `${siteUrl}/sitemap.xml`,
+  };
 }

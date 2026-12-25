@@ -1,147 +1,109 @@
-import { counties } from "@/lib/locations";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PhoneCall, MapPin, CalendarPlus, CaretRight } from "@phosphor-icons/react/dist/ssr";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CaretRightIcon, MapPinIcon, PhoneCallIcon } from "@phosphor-icons/react/dist/ssr";
+import { counties } from "@/lib/locations";
+import { pageMetadata } from "@/lib/metadata";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function getCounty(params: Props["params"]) {
   const { slug } = await params;
-  const county = counties.find((c) => c.slug === slug);
-
-  if (!county) return {};
-
-  return {
-    title: `NEMT & Waiver Transportation in ${county.name}, MN`,
-    description: county.description,
-    alternates: {
-      canonical: `/locations/${slug}`,
-    },
-  };
+  const county = counties.find((entry) => entry.slug === slug);
+  if (!county) notFound();
+  return county;
 }
 
-export async function generateStaticParams() {
-  return counties.map((county) => ({
-    slug: county.slug,
-  }));
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const county = await getCounty(params);
+  return pageMetadata(
+    `/locations/${county.slug}`,
+    `${county.name} NEMT & Waiver Rides`,
+    county.description,
+  );
+}
+
+export function generateStaticParams() {
+  return counties.map(({ slug }) => ({ slug }));
 }
 
 export default async function LocationPage({ params }: Props) {
-  const { slug } = await params;
-  const county = counties.find((c) => c.slug === slug);
-
-  if (!county) {
-    notFound();
-  }
+  const county = await getCounty(params);
 
   return (
-    <main className="min-h-screen">
-      <Navbar />
-      
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-[#FAFAF8] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-brand-lime/5 -z-0 rounded-l-[100px]" />
-        
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="flex flex-col md:flex-row items-center gap-12">
-            <div className="flex-1">
-              <nav className="flex items-center gap-2 text-sm font-medium text-text-muted mb-6">
-                <Link href="/" className="hover:text-brand-lime transition-colors">Home</Link>
-                <CaretRight size={14} />
-                <span className="text-foreground">Locations</span>
-                <CaretRight size={14} />
-                <span className="text-brand-lime">{county.name}</span>
-              </nav>
-              
-              <h1 className="text-4xl lg:text-6xl font-black mb-6 leading-tight">
-                Reliable Transportation in <span className="text-brand-lime">{county.name}</span>
-              </h1>
-              
-              <p className="text-xl text-text-muted mb-10 leading-relaxed max-w-2xl">
-                {county.description} We specialize in Non-Emergency Medical Transportation (NEMT) 
-                and waiver-based services tailored to your specific needs in {county.name}.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <a
-                  href="tel:6128889966"
-                  className="flex items-center justify-center gap-2 bg-brand-primary text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-primary-pressed transition-all"
-                >
-                  <PhoneCall weight="duotone" size={24} />
-                  Book a Ride
-                </a>
-                <a
-                  href="/#referral"
-                  className="flex items-center justify-center gap-2 bg-white text-foreground border border-border px-8 py-4 rounded-xl font-bold text-lg hover:bg-surface-muted transition-all"
-                >
-                  <CalendarPlus weight="duotone" size={24} />
-                  Make a Referral
-                </a>
-              </div>
-            </div>
-            
-            <div className="flex-1 relative">
-              <div className="relative rounded-[40px] overflow-hidden shadow-2xl border-8 border-white">
-                <Image
-                  src="/hero.png" // Reusing hero image for consistency
-                  alt={`NEMT Services in ${county.name}`}
-                  width={600}
-                  height={600}
-                  className="object-cover"
-                />
-              </div>
+    <main id="main">
+      <header className="bg-ivory">
+        <div className="wrap grid items-center gap-8 py-12 md:grid-cols-[1.65fr_1fr] md:py-16">
+          <div>
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex flex-wrap items-center gap-2 text-sm font-medium"
+            >
+              <Link href="/" className="text-cobalt underline underline-offset-4">
+                Home
+              </Link>
+              <CaretRightIcon aria-hidden size={14} />
+              <span aria-current="page">{county.name}</span>
+            </nav>
+            <h1 className="section-title text-balance">
+              Medical and waiver transportation in {county.name}
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-muted">
+              {county.description}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="tel:6128889966" className="button">
+                <PhoneCallIcon aria-hidden size={20} />
+                Book a ride
+              </a>
+              <Link href="/referral" className="button button-outline">
+                Make a referral
+              </Link>
             </div>
           </div>
+          <Image
+            src="/horizon/horizon-mark.webp"
+            alt=""
+            width={768}
+            height={768}
+            sizes="(min-width: 1280px) 416px, (min-width: 768px) 35vw, 224px"
+            className="mx-auto h-auto w-full max-w-56 md:max-w-[26rem]"
+            loading="eager"
+          />
         </div>
-      </section>
+      </header>
 
-      {/* Cities Section */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Cities We Serve in {county.name}</h2>
-            <p className="text-lg text-text-muted">We provide full coverage across all communities, including:</p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {county.cities.map((city) => (
-              <div key={city} className="bg-white p-6 rounded-2xl border border-border flex items-center gap-4 hover:border-brand-lime transition-colors group">
-                <div className="w-10 h-10 bg-brand-lime/10 rounded-full flex items-center justify-center text-brand-lime group-hover:bg-brand-lime group-hover:text-white transition-colors">
-                  <MapPin size={20} weight="duotone" />
-                </div>
-                <span className="font-bold text-lg">{city}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Info Section */}
-      <section className="py-24 bg-brand-primary text-white">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl lg:text-5xl font-black mb-8">Ready to Schedule Your Visit?</h2>
-          <p className="text-xl opacity-80 mb-12 leading-relaxed">
-            Our specialized fleet is ready to serve {county.name} residents with the professional care 
-            and punctuality you deserve. We coordinate directly with waiver programs to ensure 
-            seamless transportation for your medical appointments and day programs.
-          </p>
+      <section className="wrap py-12 md:py-16">
+        <h2 className="text-3xl font-semibold tracking-tight">Cities we serve in {county.name}</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-text-muted">
+          We provide non-emergency medical transportation (NEMT) and waiver rides throughout{" "}
+          {county.name}, including these communities.
+        </p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {county.cities.map((city) => (
+            <li
+              key={city}
+              className="flex items-center gap-3 border-t border-border pt-4 text-lg font-medium"
+            >
+              <MapPinIcon aria-hidden className="text-cobalt" size={22} />
+              {city}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 max-w-2xl text-lg leading-relaxed">
+          Call{" "}
           <a
             href="tel:6128889966"
-            className="inline-flex items-center gap-4 bg-brand-lime text-white px-10 py-5 rounded-2xl font-black text-xl shadow-2xl hover:scale-105 active:scale-95 transition-all"
+            className="whitespace-nowrap font-semibold text-cobalt underline underline-offset-4"
           >
-            <PhoneCall weight="duotone" size={28} />
-            Call (612)-888-9966
-          </a>
-        </div>
+            (612) 888-9966
+          </a>{" "}
+          to confirm a pickup address or schedule a trip to an appointment or day program.
+        </p>
       </section>
-
-      <Footer />
     </main>
   );
 }

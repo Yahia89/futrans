@@ -1,142 +1,84 @@
-"use client";
-
-import React from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { ArrowDownRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 const services = [
   {
-    title: "Wheelchair Accessible",
+    title: "Medical appointments",
     description:
-      "Modern fleet with fully equipped accessible vehicles for maximum comfort.",
-    image: "/service-wheelchair-Photoroom.png",
-    className: "md:col-span-1 md:row-span-2 bg-[#F5F1E9] text-[#4A3728]",
-    imageClass: "w-full aspect-square md:aspect-auto h-full max-h-[400px] object-contain",
-    contentClass: "flex flex-col h-full",
-    titleClass: "text-3xl lg:text-4xl",
+      "Arrange non-emergency medical transportation (NEMT) for dialysis, therapy, specialist visits and follow-up care.",
+    icon: (
+      <>
+        <rect x="13" y="16" width="47" height="40" rx="6" fill="white" />
+        <path d="M13 28h47M25 10v11m22-11v11" />
+        <path d="M33 32h7v6h6v7h-6v6h-7v-6h-6v-7h6z" fill="var(--color-tangerine)" stroke="none" />
+      </>
+    ),
   },
   {
-    title: "Medical Appointments",
+    title: "Accessible vans",
     description:
-      "Reliable transport for dialysis, therapy, follow-ups, and specialized medical visits.",
-    image: "/service-medical-Photoroom.png",
-    className: "md:col-span-2 md:row-span-1 bg-[#FF8C3E] text-white",
-    imageClass: "w-full h-full object-contain pointer-events-none p-4",
-    contentClass: "grid md:grid-cols-2 gap-8 items-center h-full",
-    titleClass: "text-3xl lg:text-5xl",
+      "Let us know what mobility equipment you use so we can match you with a standard or wheelchair-accessible van.",
+    icon: (
+      <>
+        <path d="M7 49V24a6 6 0 0 1 6-6h36c4 0 6 1 8 5l7 12 5 4v10H7Z" fill="white" />
+        <path d="M47 18v17h17M7 41h62" />
+        <g fill="var(--color-periwinkle)">
+          <path d="M14 25h10v9H14zM31 25h9v9h-9z" />
+        </g>
+        <circle cx="20" cy="50" r="6" fill="white" />
+        <circle cx="56" cy="50" r="6" fill="white" />
+      </>
+    ),
   },
   {
-    title: "Metro Area Coverage",
-    description: "Serving the entire seven-county Twin Cities metro area.",
-    image: "/service-metro-Photoroom.png",
-    className: "md:col-span-1 md:row-span-1 bg-white text-foreground border border-border/10 shadow-sm",
-    imageClass: "w-28 h-28 mx-auto mb-6 object-contain",
-    contentClass: "flex flex-col items-center justify-center text-center h-full p-8",
-  },
-  {
-    title: "Community Programs",
-    description: "Stay connected with transport to local community events.",
-    image: "/service-community-Photoroom.png",
-    className: "md:col-span-1 md:row-span-1 bg-[#E9EDF0] text-[#2C3E50]",
-    imageClass: "w-full h-40 object-contain mb-4",
-    contentClass: "flex flex-col items-center justify-center text-center h-full p-8",
-  },
-  {
-    title: "Waiver-Based NEMT",
+    title: "Waiver transportation",
     description:
-      "Expert coordination with all major MN waiver programs (CADI, BI, EW, DD).",
-    image: "/service-waiver-Photoroom.png",
-    className: "md:col-span-2 md:row-span-1 bg-[#1A1C1E] text-white",
-    imageClass: "w-full h-full object-contain pointer-events-none p-4",
-    contentClass: "grid md:grid-cols-2 gap-8 items-center h-full",
-    titleClass: "text-3xl lg:text-5xl",
-  },
-  {
-    title: "Custom Support",
-    description: "Personalized alerts and employment support for your goals.",
-    image: "/service-employment-Photoroom.png",
-    className: "md:col-span-1 md:row-span-1 bg-[#F0EEE6] text-[#4E4E4E]",
-    imageClass: "w-28 h-28 mx-auto mb-6 object-contain",
-    contentClass: "flex flex-col items-center justify-center text-center h-full p-8",
+      "Coordinate approved trips to work, day programs and community activities through Minnesota’s CADI, BI, EW and DD waivers.",
+    icon: (
+      <>
+        <path d="m9 28 23-8 17 7 15-5v29l-15 5-17-7-23 8z" fill="white" />
+        <path d="M49 56V41M32 49V35" />
+        <path
+          d="M55 22c0 8-12 19-12 19S31 30 31 22a12 12 0 0 1 24 0Z"
+          fill="var(--color-tangerine)"
+        />
+        <circle cx="43" cy="22" r="4" fill="white" />
+        <path d="M16 44q6-9 14-4t13 4" strokeDasharray="2 5" />
+      </>
+    ),
   },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 bg-[#FAFAF8]">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 bg-brand-primary/5 text-brand-primary px-4 py-2 rounded-full text-sm font-bold mb-6"
-          >
-            Everything You Need. All in One Place.
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl lg:text-6xl font-black text-[#1A1C1E] mb-6 leading-[1.1]"
-          >
-            Support for Your <span className="text-brand-lime">Independence.</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-xl text-text-muted max-w-2xl mx-auto"
-          >
-            Our tools and services are designed to keep you connected, organized,
-            and in control of your transportation needs.
-          </motion.p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-auto md:auto-rows-[300px]">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, scale: 0.98 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              className={cn(
-                "relative rounded-[40px] overflow-hidden group flex flex-col p-8 md:p-10",
-                service.className
-              )}
-            >
-              <div className={cn("relative z-10 w-full h-full", service.contentClass)}>
-                {/* Image Section */}
-                <div className={cn("order-2 md:order-none", service.imageClass)}>
-                  {service.image && (
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      width={400}
-                      height={400}
-                      className="w-full h-full object-contain"
-                    />
-                  )}
-                </div>
-                
-                {/* Text Section */}
-                <div className="order-1 md:order-none flex flex-col justify-center h-full">
-                  <h3 className={cn("font-bold mb-4 leading-tight", service.titleClass || "text-2xl")}>
-                    {service.title}
-                  </h3>
-                  <p className="text-base opacity-90 leading-relaxed font-medium">
-                    {service.description}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    <section id="services" className="wrap py-14 lg:py-20">
+      <div className="mb-10 flex flex-wrap items-center justify-between gap-x-6">
+        <h2 className="section-title">Our services</h2>
+        <a className="text-link text-cobalt" href="#how-it-works">
+          How it works <ArrowDownRightIcon aria-hidden weight="bold" size={18} />
+        </a>
       </div>
+      <ul className="grid gap-9 md:grid-cols-3 lg:gap-16">
+        {services.map(({ title, description, icon }) => (
+          <li key={title}>
+            <svg
+              width="76"
+              height="64"
+              viewBox="0 0 76 64"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="24" cy="24" r="22" fill="var(--color-ivory)" stroke="none" />
+              {icon}
+            </svg>
+            <h3 className="mt-4 text-2xl font-semibold tracking-tight">{title}</h3>
+            <p className="mt-2 max-w-md text-lg leading-relaxed text-text-muted">{description}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
