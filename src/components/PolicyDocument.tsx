@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { addressLines } from "@/lib/metadata";
 
 interface PolicySection {
   id: string;
@@ -48,7 +49,7 @@ function PolicyContact() {
           </a>
         </dd>
         <dt className="font-semibold text-foreground">Address</dt>
-        <dd>151 Silver Lake Rd NW, Unit #5, St Paul, MN 55112</dd>
+        <dd>{addressLines.join(", ")}</dd>
       </dl>
     </address>
   );

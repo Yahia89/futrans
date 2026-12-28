@@ -48,6 +48,12 @@ export function pageMetadata(path: string, subject: string, description: string)
   };
 }
 
+export const officeHours = {
+  opens: "08:00",
+  closes: "17:00",
+  label: "8 a.m. to 5 p.m.",
+};
+
 export const business = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
@@ -60,7 +66,7 @@ export const business = {
   email: "info@futrans.us",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "151 Silver Lake Rd NW, Unit #5",
+    streetAddress: "151 Silver Lake Rd NW",
     addressLocality: "St Paul",
     addressRegion: "MN",
     postalCode: "55112",
@@ -79,7 +85,10 @@ export const business = {
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "06:00",
-    closes: "20:00",
+    opens: officeHours.opens,
+    closes: officeHours.closes,
   },
 };
+
+const { streetAddress, addressLocality, addressRegion, postalCode } = business.address;
+export const addressLines = [streetAddress, `${addressLocality}, ${addressRegion} ${postalCode}`];

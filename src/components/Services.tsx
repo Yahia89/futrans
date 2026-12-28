@@ -19,13 +19,20 @@ const services = [
       "Let us know what mobility equipment you use so we can match you with a standard or wheelchair-accessible van.",
     icon: (
       <>
-        <path d="M7 49V24a6 6 0 0 1 6-6h36c4 0 6 1 8 5l7 12 5 4v10H7Z" fill="white" />
-        <path d="M47 18v17h17M7 41h62" />
-        <g fill="var(--color-periwinkle)">
-          <path d="M14 25h10v9H14zM31 25h9v9h-9z" />
-        </g>
-        <circle cx="20" cy="50" r="6" fill="white" />
-        <circle cx="56" cy="50" r="6" fill="white" />
+        <path
+          d="M5 44v-9l4-12q1-3 5-3h23q6 0 11 4l11 10 8 3q4 2 4 6v3q0 3-4 3H10q-5 0-5-5Z"
+          fill="white"
+        />
+        <path
+          d="M11 34l3-9h23q5 0 8 3l7 6H11Z"
+          fill="var(--color-periwinkle)"
+        />
+        <path d="M24 25v9m15-9v9M28 39h4m11 0h3" />
+        <path d="M39 34v14" strokeWidth="1.5" />
+        <path d="M6.5 37h4v6h-4zm56 2h4l2.5 4H64Z" fill="var(--color-tangerine)" stroke="none" />
+        <circle cx="19" cy="49" r="6" fill="white" />
+        <circle cx="57" cy="49" r="6" fill="white" />
+        <path d="M19 49h0m38 0h0" strokeWidth="4" />
       </>
     ),
   },

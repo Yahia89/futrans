@@ -1,5 +1,5 @@
 import Jotform from "@/components/Jotform";
-import { pageMetadata } from "@/lib/metadata";
+import { officeHours, pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "/referral",
@@ -48,7 +48,7 @@ export default function ReferralPage() {
               CADI and TBI.
             </p>
             <p className="border-t border-border pt-5">
-              For urgent requests, call us any day from 6 a.m. to 8 p.m.
+              For urgent requests, call us any day from {officeHours.label}
             </p>
           </div>
         </aside>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { counties } from "@/lib/locations";
+import { addressLines, officeHours } from "@/lib/metadata";
 import StoreBadges from "./StoreBadges";
 
 const navigation = [
@@ -30,12 +31,12 @@ export default function Footer() {
               info@futrans.us
             </a>
             <p>
-              151 Silver Lake Rd NW, Unit #5
+              {addressLines[0]}
               <br />
-              St Paul, MN 55112
+              {addressLines[1]}
             </p>
           </address>
-          <p className="mt-2 mb-5">Daily, 6 a.m. to 8 p.m.</p>
+          <p className="mt-2 mb-5">Daily, {officeHours.label}</p>
           <StoreBadges />
         </div>
         <nav aria-label="Footer">
